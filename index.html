@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BMW M4 Competition — Born to Dominate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">BMW <span>M4</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Model</a></li>
+    <li><a href="#highlights">Performance</a></li>
+    <li><a href="#scene3d">3D View</a></li>
+    <li><a href="#colors">Configurator</a></li>
+    <li><a href="#specs">Specs</a></li>
+  </ul>
+  <a href="#cta" class="nav-btn">Book Drive</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-bottom-fade"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">BMW M Performance · 2024</p>
+    <h1 class="hero-title">M4<br/>COMPE<span class="red">TITION</span></h1>
+    <p class="hero-subtitle">Precision &nbsp;·&nbsp; Power &nbsp;·&nbsp; Presence</p>
+    <div class="hero-btns">
+      <a href="#highlights" class="btn-main">Explore Now</a>
+      <a href="#scene3d" class="btn-ghost">View in 3D</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="reveal-left">
+    <!-- SVG car silhouette -->
+    <svg class="about-car-svg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="carGrad" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1a1a1a"/>
+          <stop offset="50%" stop-color="#2a2a2a"/>
+          <stop offset="100%" stop-color="#111"/>
+        </linearGradient>
+        <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00AEEF" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#001a2e" stop-opacity="0.8"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="underGlow" cx="50%" cy="100%" r="50%">
+          <stop offset="0%" stop-color="#00AEEF" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#00AEEF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- ground glow -->
+      <ellipse cx="400" cy="295" rx="340" ry="18" fill="url(#underGlow)"/>
+      <!-- body -->
+      <path d="M80 220 Q95 180 160 165 Q200 158 260 140 Q300 128 345 108 Q390 92 440 88 Q500 84 540 90 Q590 98 630 118 Q670 138 695 162 Q715 178 725 200 Q730 212 726 225 L80 225 Z" fill="url(#carGrad)"/>
+      <!-- roof -->
+      <path d="M270 140 Q300 110 350 96 Q400 82 455 82 Q505 82 545 94 Q580 106 610 128 Q580 130 560 135 Q510 142 450 144 Q390 146 330 145 Q300 144 270 140 Z" fill="#1e1e1e"/>
+      <!-- windshield -->
+      <path d="M280 140 Q305 112 355 98 Q395 86 445 85 Q490 84 525 95 Q555 106 580 128 Q540 134 500 138 Q455 142 410 143 Q360 144 320 143 Q295 142 280 140 Z" fill="url(#glassGrad)" opacity="0.9"/>
+      <!-- rear glass -->
+      <path d="M565 130 Q600 118 630 118 Q665 125 690 155 Q660 152 630 148 Q600 144 565 140 Z" fill="url(#glassGrad)" opacity="0.7"/>
+      <!-- hood -->
+      <path d="M620 165 Q660 162 695 180 Q715 195 722 215 L660 215 L630 200 Q622 185 620 165 Z" fill="#1c1c1c"/>
+      <!-- front bumper -->
+      <path d="M718 215 Q728 220 730 232 Q722 238 700 240 L695 225 Z" fill="#111"/>
+      <!-- grille -->
+      <rect x="700" y="218" width="22" height="16" rx="1" fill="#0a0a0a" stroke="#00AEEF" stroke-width=".5" opacity=".8"/>
+      <line x1="707" y1="218" x2="707" y2="234" stroke="#00AEEF" stroke-width=".4" opacity=".6"/>
+      <line x1="714" y1="218" x2="714" y2="234" stroke="#00AEEF" stroke-width=".4" opacity=".6"/>
+      <!-- headlight -->
+      <path d="M695 170 Q715 168 724 185 L700 190 Z" fill="#00AEEF" opacity=".9" filter="url(#glow)"/>
+      <path d="M695 170 Q715 168 724 185 L700 190 Z" fill="none" stroke="#00AEEF" stroke-width="1" opacity=".5"/>
+      <!-- taillight -->
+      <path d="M80 200 Q88 190 100 188 L105 220 L80 220 Z" fill="#D90429" opacity=".9" filter="url(#glow)"/>
+      <!-- door lines -->
+      <line x1="350" y1="145" x2="355" y2="222" stroke="#333" stroke-width="1"/>
+      <line x1="490" y1="143" x2="495" y2="222" stroke="#333" stroke-width="1"/>
+      <!-- door handle -->
+      <rect x="375" y="178" width="32" height="5" rx="2.5" fill="#2a2a2a" stroke="#444" stroke-width=".5"/>
+      <rect x="510" y="178" width="32" height="5" rx="2.5" fill="#2a2a2a" stroke="#444" stroke-width=".5"/>
+      <!-- front wheel arch -->
+      <path d="M600 222 Q600 280 650 280 Q700 280 700 222" stroke="#222" stroke-width="2" fill="#0d0d0d"/>
+      <!-- rear wheel arch -->
+      <path d="M130 222 Q130 280 180 280 Q230 280 230 222" stroke="#222" stroke-width="2" fill="#0d0d0d"/>
+      <!-- front wheel -->
+      <circle cx="650" cy="268" r="44" fill="#111" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="650" cy="268" r="35" fill="#0a0a0a" stroke="#222" stroke-width="1.5"/>
+      <circle cx="650" cy="268" r="12" fill="#1e1e1e" stroke="#333" stroke-width="1"/>
+      <!-- wheel spokes front -->
+      <g stroke="#252525" stroke-width="2">
+        <line x1="650" y1="235" x2="650" y2="301"/><line x1="617" y1="252" x2="683" y2="284"/><line x1="617" y1="284" x2="683" y2="252"/>
+        <line x1="650" y1="235" x2="650" y2="301" transform="rotate(30,650,268)"/>
+        <line x1="650" y1="235" x2="650" y2="301" transform="rotate(60,650,268)"/>
+      </g>
+      <circle cx="650" cy="268" r="8" fill="#00AEEF" opacity=".7"/>
+      <!-- rear wheel -->
+      <circle cx="180" cy="268" r="44" fill="#111" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="180" cy="268" r="35" fill="#0a0a0a" stroke="#222" stroke-width="1.5"/>
+      <circle cx="180" cy="268" r="12" fill="#1e1e1e" stroke="#333" stroke-width="1"/>
+      <g stroke="#252525" stroke-width="2">
+        <line x1="180" y1="235" x2="180" y2="301"/><line x1="147" y1="252" x2="213" y2="284"/><line x1="147" y1="284" x2="213" y2="252"/>
+        <line x1="180" y1="235" x2="180" y2="301" transform="rotate(30,180,268)"/>
+        <line x1="180" y1="235" x2="180" y2="301" transform="rotate(60,180,268)"/>
+      </g>
+      <circle cx="180" cy="268" r="8" fill="#00AEEF" opacity=".7"/>
+      <!-- BMW roundel -->
+      <circle cx="400" cy="88" r="14" fill="#fff" stroke="#999" stroke-width="1"/>
+      <circle cx="400" cy="88" r="12" fill="none" stroke="#00AEEF" stroke-width="5" stroke-dasharray="37.7 37.7"/>
+      <!-- M badge -->
+      <text x="490" y="94" font-family="Arial Black" font-size="12" fill="#00AEEF" font-weight="900">M4</text>
+      <!-- shadow -->
+      <ellipse cx="400" cy="310" rx="300" ry="8" fill="#000" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="reveal-right">
+    <p class="sec-label">The Icon</p>
+    <h2 class="sec-title">Built Different.<br/>Born to<br/>Dominate.</h2>
+    <p class="sec-sub">BMW M4 hadir dengan desain agresif, performa tinggi, dan pengalaman berkendara yang dirancang untuk kecepatan serta presisi tanpa kompromi.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">⚡</div>
+        <div>
+          <h4>Twin Turbo Performance</h4>
+          <p>503 HP dari mesin inline-6 twin-turbo berkapasitas 3.0L — mesin terkuat di kelasnya.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎨</div>
+        <div>
+          <h4>Aggressive Exterior Design</h4>
+          <p>Double kidney grille ikonik, diffuser belakang, dan aerodinamika aktif untuk downforce optimal.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🏁</div>
+        <div>
+          <h4>Premium Driver Experience</h4>
+          <p>Digital cockpit BMW Curved Display 12.3", sport seats, dan adaptive M suspension.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INTERACTIVE HIGHLIGHTS ═══ -->
+<section id="highlights">
+  <p class="sec-label reveal">Interactive</p>
+  <h2 class="sec-title reveal">Explore the M4</h2>
+  <div class="tab-nav reveal">
+    <button class="tab-btn active" onclick="switchTab(this,'perf')">Performance</button>
+    <button class="tab-btn" onclick="switchTab(this,'design')">Design</button>
+    <button class="tab-btn" onclick="switchTab(this,'tech')">Technology</button>
+  </div>
+  <div class="tab-panels">
+    <div id="tab-perf" class="tab-panel active">
+      <div class="spec-card"><div class="spec-num">503<span class="spec-unit"> HP</span></div><div class="spec-label">Peak Power</div><div class="spec-desc">S58 3.0L Twin-turbo inline-6, max output at 6,250 RPM</div></div>
+      <div class="spec-card"><div class="spec-num">650<span class="spec-unit"> Nm</span></div><div class="spec-label">Peak Torque</div><div class="spec-desc">Available from 2,750–5,500 RPM for instant throttle response</div></div>
+      <div class="spec-card"><div class="spec-num">3.5<span class="spec-unit">s</span></div><div class="spec-label">0–100 km/h</div><div class="spec-desc">Launch Control + M xDrive AWD system for perfect traction</div></div>
+    </div>
+    <div id="tab-design" class="tab-panel">
+      <div class="design-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+        <div class="design-item"><div class="design-icon">🔲</div><h4>Iconic Kidney Grille</h4><p>Enlarged double-kidney grille with adaptive air control flaps</p></div>
+        <div class="design-item"><div class="design-icon">💡</div><h4>Laser Light System</h4><p>Adaptive LED headlights with M-specific daytime running light signature</p></div>
+        <div class="design-item"><div class="design-icon">🌬️</div><h4>Active Aerodynamics</h4><p>Rear diffuser and front air curtains reduce drag by 18%</p></div>
+      </div>
+    </div>
+    <div id="tab-tech" class="tab-panel">
+      <div class="design-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+        <div class="design-item"><div class="design-icon">📱</div><h4>BMW Curved Display</h4><p>12.3" instrument cluster + 14.9" touchscreen in one seamless unit</p></div>
+        <div class="design-item"><div class="design-icon">🤖</div><h4>M Drive Professional</h4><p>Customizable driving modes with 10 configurable M buttons</p></div>
+        <div class="design-item"><div class="design-icon">🎮</div><h4>Track Mode</h4><p>Dedicated track telemetry, lap timer, and circuit setup presets</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3D SECTION ═══ -->
+<section id="scene3d">
+  <p class="sec-label reveal">Real-time 3D</p>
+  <h2 class="sec-title reveal">Experience the Form</h2>
+  <p class="sec-sub reveal" style="margin:0 auto">Drag untuk merotasi model. Scroll untuk zoom. Rasakan setiap sudut BMW M4.</p>
+  <div id="webgl-wrap" class="reveal">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="webgl-hint">🖱 Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
+  </div>
+</section>
+
+<!-- ═══ COLOR SELECTOR ═══ -->
+<section id="colors">
+  <p class="sec-label reveal">Configurator</p>
+  <h2 class="sec-title reveal">Choose Your M4</h2>
+  <div class="color-layout">
+    <canvas id="color-canvas" class="reveal-left"></canvas>
+    <div class="color-swatches reveal-right">
+      <div class="swatch-label">Select exterior color</div>
+      <div class="swatches">
+        <div class="swatch active" style="background:#1a1a1a;border-color:#555" data-color="#1a1a1a" data-name="Sapphire Black" data-desc="The classic M statement. Deep black with metallic shimmer." onclick="pickColor(this)"></div>
+        <div class="swatch" style="background:#C8C8C8" data-color="#C8C8C8" data-name="Brooklyn Grey" data-desc="Contemporary urban grey with an aluminum-like sophistication." onclick="pickColor(this)"></div>
+        <div class="swatch" style="background:#F0F0F0" data-color="#F0F0F0" data-name="Alpine White" data-desc="Crisp white that amplifies the M4's aggressive body lines." onclick="pickColor(this)"></div>
+        <div class="swatch" style="background:#003399" data-color="#003399" data-name="Portimao Blue" data-desc="The signature M color. Bold, deep, unmistakably M." onclick="pickColor(this)"></div>
+        <div class="swatch" style="background:#8B0000" data-color="#8B0000" data-name="Toronto Red" data-desc="Racing heritage brought to the streets. Pure adrenaline." onclick="pickColor(this)"></div>
+        <div class="swatch" style="background:#1B4D3E" data-color="#1B4D3E" data-name="Isle of Man Green" data-desc="An exclusive M color inspired by the legendary race circuit." onclick="pickColor(this)"></div>
+      </div>
+      <div id="color-name" class="color-name">Sapphire Black</div>
+      <div id="color-desc" class="color-desc">The classic M statement. Deep black with metallic shimmer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPECS ═══ -->
+<section id="specs">
+  <p class="sec-label reveal">Numbers</p>
+  <h2 class="sec-title reveal">Spec Sheet</h2>
+  <div class="specs-grid reveal">
+    <div class="spec-item"><div class="spec-big"><span id="c1">0</span> <small style="font-size:2rem">HP</small></div><div class="spec-tag">Peak Power</div><div class="spec-cap">S58 Twin-Turbo Inline-6</div></div>
+    <div class="spec-item"><div class="spec-big"><span id="c2">0</span> <small style="font-size:2rem">Nm</small></div><div class="spec-tag">Torque</div><div class="spec-cap">Available at 2,750 RPM</div></div>
+    <div class="spec-item"><div class="spec-big"><span id="c3">0</span>.<span id="c3d">0</span> <small style="font-size:2rem">s</small></div><div class="spec-tag">0–100 km/h</div><div class="spec-cap">With M xDrive AWD</div></div>
+    <div class="spec-item"><div class="spec-big"><span id="c4">0</span> <small style="font-size:2rem">km/h</small></div><div class="spec-tag">Top Speed</div><div class="spec-cap">Limited (M Driver's Package)</div></div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO / VISUAL ═══ -->
+<section id="visual">
+  <p class="sec-label reveal">Showreel</p>
+  <h2 class="sec-title reveal">Feel the Sound.<br/>See the Speed.</h2>
+  <div class="video-wrap reveal">
+    <canvas id="vid-canvas"></canvas>
+    <div class="vid-overlay" id="vid-overlay">
+      <div class="play-ring" id="play-ring"><div class="play-icon"></div></div>
+    </div>
+    <div class="vid-title">
+      <h3>M4 Competition — Race Film</h3>
+      <p>4K Cinematic · 2024</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <canvas id="cta-canvas"></canvas>
+  <div class="cta-inner">
+    <p class="sec-label reveal" style="justify-content:center;display:flex">Experience M</p>
+    <h2 class="cta-title reveal">DRIVE THE<br/><span class="blue">FUTURE</span></h2>
+    <p class="cta-sub reveal">Designed for those who demand more.<br/>Engineered for those who refuse less.</p>
+    <div class="cta-btns reveal">
+      <a href="#" class="btn-main">Book Test Drive</a>
+      <a href="#about" class="btn-ghost">Discover More</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">BMW <span style="color:var(--blue)">M4</span></div>
+  <div class="footer-note">© 2024 BMW M GmbH. All rights reserved.<br/>For educational purpose only — Tugas Multimedia Horizon University Indonesia.</div>
+  <div style="font-size:.75rem;color:#333">Source: bmw.com</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
